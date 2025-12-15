@@ -1,0 +1,465 @@
+/* ===== Base Styles ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* ===== Main Header ===== */
+.main-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 5px;
+  background: #fff;
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: all 0.3s ease;
+  min-height: 80px;
+}
+
+.main-header:hover {
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.15);
+}
+
+/* ===== Logo ===== */
+.logo {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  
+}
+
+.logo a {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  color: #667eea;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all 0.3s ease;
+  display: block;
+  line-height: 1;
+}
+
+.logo a:hover {
+  transform: scale(1.05);
+}
+
+/* ===== Desktop Navigation ===== */
+.nav-links {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  padding: 0 20px;
+}
+
+.nav-links ul {
+  display: flex;
+  list-style: none;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+}
+
+.nav-links ul li {
+  position: relative;
+}
+
+.nav-links ul li a,
+.nav-links ul li span {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1rem;
+  padding: 8px 0;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.nav-links ul li a:hover,
+.nav-links ul li span:hover {
+  color: #667eea;
+  transform: translateY(-2px);
+}
+
+/* ===== Dropdown Menu ===== */
+.dropdown {
+  position: relative;
+}
+
+.dropdown-content {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  background: white;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 8px;
+  padding: 10px 0;
+  min-width: 200px;
+  animation: fadeIn 0.3s ease;
+  transform-origin: top center;
+  z-index: 1001;
+}
+
+.dropdown-content a {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.dropdown-content a::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), transparent);
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.dropdown-content a:hover::before {
+  width: 100%;
+}
+
+.dropdown-content a:hover {
+  color: #667eea;
+  padding-left: 25px;
+  transform: translateX(5px);
+}
+
+.dropdown-item-hover {
+  display: block;
+  padding: 12px 20px;
+  color: #333;
+  text-decoration: none;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.dropdown-item-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.2), transparent);
+  transition: width 0.3s ease;
+  z-index: -1;
+}
+
+.dropdown-item-hover:hover::before {
+  width: 100%;
+}
+
+.dropdown-item-hover:hover {
+  color: #667eea;
+  padding-left: 25px;
+  transform: translateX(8px);
+  background: rgba(102, 126, 234, 0.05);
+  border-radius: 4px;
+  margin: 0 5px;
+}
+
+.dropdown-item-hover::after {
+  content: '▶';
+  position: absolute;
+  right: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #667eea;
+  font-size: 0.8rem;
+}
+
+.dropdown-item-hover:hover::after {
+  opacity: 1;
+}
+
+/* ===== Header Icons ===== */
+.header-icons {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 25px;
+  align-items: center;
+  padding: 0 10px;
+}
+
+.icon-link {
+  color: #333;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.icon-link:hover {
+  color: #667eea;
+  transform: translateY(-3px) scale(1.1);
+}
+
+.icon-link::after {
+  content: '';
+  position: absolute;
+  bottom: -5px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  transition: width 0.3s ease;
+}
+
+.icon-link:hover::after {
+  width: 100%;
+}
+
+/* ===== Mobile Menu Button ===== */
+.menu-toggle {
+  display: none;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 30px;
+  height: 30px;
+  position: relative;
+}
+
+.hamburger {
+  display: block;
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+  position: relative;
+}
+
+.hamburger::before,
+.hamburger::after {
+  content: '';
+  position: absolute;
+  width: 30px;
+  height: 3px;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+.hamburger::before {
+  top: -8px;
+}
+
+.hamburger::after {
+  bottom: -8px;
+}
+
+.hamburger.active {
+  background: transparent;
+}
+
+.hamburger.active::before {
+  transform: rotate(45deg) translate(6px, 6px);
+}
+
+.hamburger.active::after {
+  transform: rotate(-45deg) translate(6px, -6px);
+}
+
+/* ===== Mobile Navigation ===== */
+.mobile-nav {
+  display: none;
+  position: fixed;
+  top: 70px;
+  left: 0;
+  width: 100%;
+  height: calc(100vh - 70px);
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  z-index: 999;
+  animation: slideIn 0.3s ease;
+}
+
+.mobile-nav-content {
+  padding: 20px;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.mobile-nav-content ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.mobile-nav-content ul li a,
+.mobile-nav-content ul li span {
+  display: block;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  font-size: 1.1rem;
+  padding: 15px 20px;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.mobile-nav-content ul li a:hover,
+.mobile-nav-content ul li span:hover {
+  background: #f8f9fa;
+  color: #667eea;
+  transform: translateX(10px);
+}
+
+/* ===== Mobile Dropdown ===== */
+.mobile-dropdown-content {
+  padding: 10px 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.mobile-dropdown-content a {
+  font-size: 1rem;
+  padding: 10px 15px;
+  border-radius: 6px;
+}
+
+.mobile-dropdown-item-hover {
+  font-size: 1rem;
+  padding: 12px 20px;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+  color: #333;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+  font-weight: 500;
+}
+
+.mobile-dropdown-item-hover::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0;
+  height: 100%;
+  background: linear-gradient(90deg, rgba(102, 126, 234, 0.2), transparent);
+  transition: width 0.3s ease;
+  z-index: -1;
+  border-radius: 6px;
+}
+
+.mobile-dropdown-item-hover:hover::before {
+  width: 100%;
+}
+
+.mobile-dropdown-item-hover:hover {
+  color: #667eea;
+  padding-left: 25px;
+  transform: translateX(8px);
+  background: rgba(102, 126, 234, 0.05);
+}
+
+.mobile-dropdown-item-hover::after {
+  content: '▶';
+  position: absolute;
+  right: 15px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  color: #667eea;
+  font-size: 0.8rem;
+}
+
+.mobile-dropdown-item-hover:hover::after {
+  opacity: 1;
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 1024px) {
+  .nav-links ul {
+    gap: 20px;
+  }
+  
+  .nav-links ul li a,
+  .nav-links ul li span {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links.desktop-nav {
+    display: none;
+  }
+  
+  .header-icons {
+    display: none;
+  }
+  
+  .menu-toggle {
+    display: block;
+  }
+  
+  .mobile-nav {
+    display: block;
+  }
+  
+  .main-header {
+    padding: 20px 3%;
+  }
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Scrollbar Styling ===== */
+.mobile-nav-content::-webkit-scrollbar {
+  width: 6px;
+}
+
+.mobile-nav-content::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+.mobile-nav-content::-webkit-scrollbar-thumb {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 3px;
+}
+
+.mobile-nav-content::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(135deg, #5a6fd8 0%, #6a4190 100%);
+}
